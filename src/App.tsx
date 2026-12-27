@@ -125,6 +125,12 @@ const SkillIcon = ({ name }: { name: string }) => {
             <path fill="#FF4B4B" d="M12 0L1.608 6v12L12 24l10.392-6V6L12 0zm-1.5 17.5v-11L18 12l-7.5 5.5z"/>
           </svg>
         );
+      case 'Go':
+        return <span className="font-bold text-lg" style={{ color: '#00ADD8' }}>Go</span>;
+      case 'Rust':
+        return <span className="font-bold text-lg" style={{ color: '#DEA584' }}>Rs</span>;
+      case 'Angular':
+        return <span className="font-bold text-lg" style={{ color: '#DD0031' }}>Ng</span>;
       default:
         return <Code className="w-6 h-6" />;
     }
@@ -302,6 +308,9 @@ ${formData.message}`;
 
   const skills = [
     { name: 'TypeScript', color: '#3178C6', bgColor: 'rgba(49, 120, 198, 0.1)' },
+    { name: 'Go', color: '#00ADD8', bgColor: 'rgba(0, 173, 216, 0.1)' },
+    { name: 'Rust', color: '#DEA584', bgColor: 'rgba(222, 165, 132, 0.1)' },
+    { name: 'Angular', color: '#DD0031', bgColor: 'rgba(221, 0, 49, 0.1)' },
     { name: 'Java', color: '#ED8B00', bgColor: 'rgba(237, 139, 0, 0.1)' },
     { name: 'React', color: '#61DAFB', bgColor: 'rgba(97, 218, 251, 0.1)' },
     { name: 'Node.js', color: '#339933', bgColor: 'rgba(51, 153, 51, 0.1)' },
@@ -338,10 +347,10 @@ ${formData.message}`;
       details: [
         'Real-time feature extraction in packet capture',
         'Custom ML models for intrusion detection',
-        'Research paper in progress on performance and detection pipeline'
+        'Research published at IEEE ICITCE 2026'
       ],
       tags: ['Suricata', 'DPDK', 'Machine Learning', 'Cybersecurity'],
-      links: { },
+      links: { demo: 'https://ieeexplore.ieee.org/document/11741434', demoLabel: 'Paper', github: 'https://github.com/Sujay0610/IDS' },
       image: realtimeIDSImage
     },
     {
@@ -378,15 +387,32 @@ ${formData.message}`;
       tags: ['RAG', 'Streamlit', 'NLP', 'OpenRouter'],
       links: { github: 'https://github.com/Sujay0610/Hotel-Recommendation-Bot-for-India' },
       image: hotelRecommImage
+    },
+    {
+      title: 'ReviewReap: Review Management SaaS',
+      description: 'Cloud-native SaaS for automated review collection, customer engagement and campaign analytics.',
+      details: [
+        'FastAPI microservices for CSV imports and campaign scheduling',
+        'Containerized and deployed on AWS with CI/CD'
+      ],
+      tags: ['FastAPI', 'Next.js', 'PostgreSQL', 'AWS', 'Redis'],
+      links: { }
     }
   ];
 
   const experiences = [
     {
+      company: 'ConnectSecure',
+      role: 'Software Engineer (promoted from intern, Jul 2026)',
+      period: 'Jan 2026 – Present',
+      description: 'Agentic AI features for a cybersecurity SaaS platform.',
+      link: 'https://connectsecure.com'
+    },
+    {
       company: '4Good.AI',
-      role: 'Software Development Engineer Intern',
-      period: 'Sep 2025 – Current',
-      description: 'Developing AI-powered solutions and software systems for social impact initiatives.',
+      role: 'Software Engineer Intern',
+      period: 'Sep 2025 – Dec 2025',
+      description: 'Shipped features for a React Native placements app and improved a data agent.',
       link: 'https://4gd.ai'
     },
     {
@@ -654,10 +680,10 @@ ${formData.message}`;
               about
             </h2>
             <p className="text-gray-300 mb-4 text-lg leading-relaxed">
-              tldr; Full-stack and AI Engineer | CS student @ PESU | founder of <a href="https://aigentsify.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline hover:glow transition-all duration-300">AIgentsify</a> — an AI automation agency
+              tldr; Software Engineer at ConnectSecure | Full-stack and AI | B.Tech CS, PES University (2026)
             </p>
             <p className="text-gray-300 mb-4 text-lg leading-relaxed">
-              i build full-stack applications, AI agents, and automation workflows. specializing in agentic RAG systems, API development, and scalable AI products that deliver real-world value
+              i build full-stack applications, AI agents, and automation workflows. specializing in agentic AI features, backend services in Go, Rust and Python, and scalable products that deliver real-world value
             </p>
             <p className="text-gray-300 mb-8 text-lg leading-relaxed">
               fascinated by space, science, and ideas that expand the mind.
@@ -859,7 +885,7 @@ ${formData.message}`;
                       className="flex items-center space-x-1 text-white hover:text-teal-300 text-sm transition-all duration-300 hover:scale-105"
                     >
                       <ExternalLink size={16} />
-                      <span>Demo</span>
+                      <span>{'demoLabel' in project.links ? project.links.demoLabel : 'Demo'}</span>
                     </a>
                   )}
                   {project.links.github && (
@@ -916,7 +942,7 @@ ${formData.message}`;
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
         <div className="max-w-6xl mx-auto text-center relative z-10">
           <p className="text-gray-500 text-sm hover:text-gray-400 transition-colors duration-300">
-            © 2025 Sujay S Chakravarthy
+            © 2026 Sujay S Chakravarthy
           </p>
         </div>
       </footer>
