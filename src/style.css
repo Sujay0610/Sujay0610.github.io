@@ -56,15 +56,11 @@ h1 { font-size: clamp(3.4rem, min(9.4vw, 17.5svh), 10.5rem); line-height: .88; l
 .hero-copy > p { max-width: 33em; margin: 30px 0 28px; color: #d8d0c7; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-me { position: relative; justify-self: center; }
-.hero-me img { width: auto; height: min(74svh, 52vw); animation: float 7s ease-in-out infinite; filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .45)); }
+.hero-me img { cursor: pointer; width: auto; height: min(74svh, 52vw); animation: float 7s ease-in-out infinite; filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .45)); }
 @keyframes float { 50% { transform: translateY(-18px) rotate(-1deg); } }
 .bubble { position: absolute; z-index: 2; right: calc(100% - 9rem); top: 3%; width: max-content; max-width: 14rem; background: var(--ink); color: var(--bg); font-weight: 650; line-height: 1.25; padding: 14px 18px; border-radius: 20px 20px 4px 20px; transform-origin: 100% 100%; }
 .bubble.talk { animation: pop .45s var(--ease); }
 @keyframes pop { from { transform: scale(.7) rotate(5deg); } }
-.scanner { position: absolute; left: 0; top: 0; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; border: 1.5px solid rgba(255, 90, 31, .75); background: radial-gradient(circle, rgba(255, 90, 31, .13), rgba(255, 90, 31, .02) 70%); pointer-events: none; opacity: 0; transition: opacity .4s; z-index: -1; }
-.scanner.on { opacity: 1; }
-.scanner.hit { animation: hit .4s; }
-@keyframes hit { 0% { border-width: 9px; } }
 
 /* statement */
 .say { padding: clamp(110px, 20vh, 240px) var(--pad); }
@@ -154,6 +150,9 @@ h1 { font-size: clamp(3.4rem, min(9.4vw, 17.5svh), 10.5rem); line-height: .88; l
 .job h3 a { text-decoration-color: var(--hot); text-decoration-thickness: 3px; text-underline-offset: .16em; }
 .job h3 a:hover { color: var(--hot); }
 .job header p { color: var(--mute); }
+.does { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; }
+.does li { color: var(--mute); line-height: 1.35; max-width: 22em; }
+.does b { display: block; color: var(--ink); }
 .job dl > div { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px 40px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
 .job dt { font-size: clamp(3.4rem, 7.2vw, 7.4rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .job .lt { color: var(--hot); margin-right: .06em; }
@@ -213,7 +212,6 @@ h1 { font-size: clamp(3.4rem, min(9.4vw, 17.5svh), 10.5rem); line-height: .88; l
   .hero-me { justify-self: end; margin: 0 4vw 14px 0; }
   .hero-me img { height: min(35svh, 76vw); }
   .bubble { right: calc(100% - 2.6rem); top: 0; max-width: 10.4rem; font-size: .98rem; padding: 11px 14px; }
-  .scanner { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
   .rs-stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); padding: 62px var(--pad) 18px; gap: 14px; }
   .rs-copy { display: contents; }
   .rs-copy .brand { grid-row: 1; }

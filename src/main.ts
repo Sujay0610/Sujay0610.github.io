@@ -48,6 +48,14 @@ if (!still) {
   $$('[data-count]').forEach((e) => io.observe(e));
 }
 
+// The avatar introduces itself once, then talks when poked.
+const bubble = $('.bubble'), poke = matchMedia('(pointer: coarse)').matches ? 'Tap me for more.' : 'Click me for more.';
+const chat = ['By day, I build AI agents for a security platform.', 'After hours, I built ReviewSheaf and Gen GiggZ.', poke, 'I also have a published paper. Scroll down for it.', 'AI for security, security for AI. I like both.', 'Go, Rust and Python, mostly.', 'Running on filter coffee.', 'Okay, your turn. Say hi!'];
+let line = 0;
+const talk = () => { bubble.textContent = chat[line++ % chat.length]; bubble.classList.remove('talk'); void bubble.offsetWidth; bubble.classList.add('talk'); };
+const intro = setInterval(() => { if (line < 3) talk(); else clearInterval(intro); }, 4200);
+$('.hero-me img').addEventListener('click', () => { clearInterval(intro); talk(); });
+
 startMap();
 startPipeline();
 
@@ -58,5 +66,5 @@ $('.copy').addEventListener('click', async (e) => {
 });
 
 // The 3D stream loads last, so the page is readable right away.
-const go = () => import('./hero').then((m) => m.startHero()).catch(() => { $('.bubble').textContent = "Hey, I’m Sujay."; });
+const go = () => import('./hero').then((m) => m.startHero()).catch(() => {});
 if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
