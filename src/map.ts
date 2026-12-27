@@ -35,11 +35,11 @@ export function startMap() {
   const paint = () => {
     base.width = canvas.width; base.height = canvas.height;
     const b = base.getContext('2d')!; b.setTransform(D, 0, 0, D, 0, 0);
-    b.fillStyle = '#04100c'; b.fillRect(0, 0, W, H);
+    b.fillStyle = '#0b0a09'; b.fillRect(0, 0, W, H);
     // Side streets: patches, each with its own street angle, like a real city.
     const rnd = seeded(21), seeds = Array.from({ length: 110 }, () => ({ x: C[0] + (rnd() - 0.5) * 0.36, y: C[1] + (rnd() - 0.5) * 0.26, a: rnd() * 1.57, gap: 0.0021 + rnd() * 0.0022 }));
     const wet = (x: number, y: number) => lakes.some(([a, c, rx, ry]) => ((x - a) / rx) ** 2 + ((y - c) / ry) ** 2 < 1.1);
-    b.lineWidth = 1; b.strokeStyle = 'rgba(96,160,132,.3)'; b.beginPath();
+    b.lineWidth = 1; b.strokeStyle = 'rgba(222,200,182,.2)'; b.beginPath();
     const reach = 0.026, st = 0.0016;
     seeds.forEach((s, id) => {
       for (const turn of [0, Math.PI / 2]) {
@@ -57,16 +57,16 @@ export function startMap() {
       }
     });
     b.stroke();
-    b.fillStyle = '#0b3a3a';
+    b.fillStyle = '#231e1b';
     for (const [x, y, rx, ry] of lakes) { const [X, Y] = px([x, y]); b.beginPath(); b.ellipse(X, Y, rx * S, ry * S, 0.3, 0, 7); b.fill(); }
     b.lineJoin = 'round'; b.lineCap = 'round';
-    for (const [w, c] of [[7, '#04100c'], [3, '#1f6b53']] as const) { b.lineWidth = w; b.strokeStyle = c; for (const r of roads) { b.beginPath(); r.forEach((q, i) => { const [X, Y] = px(q); i ? b.lineTo(X, Y) : b.moveTo(X, Y); }); b.stroke(); } }
+    for (const [w, c] of [[7, '#0b0a09'], [3, '#6b5547']] as const) { b.lineWidth = w; b.strokeStyle = c; for (const r of roads) { b.beginPath(); r.forEach((q, i) => { const [X, Y] = px(q); i ? b.lineTo(X, Y) : b.moveTo(X, Y); }); b.stroke(); } }
   };
 
   const rnd = seeded(5), cars = Array.from({ length: 46 }, (_, i) => ({ r: roads[i % roads.length], u: rnd(), v: (0.012 + rnd() * 0.02) * (rnd() < 0.5 ? -1 : 1) }));
   const draw = (dt: number) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(base, 0, 0); g.setTransform(D, 0, 0, D, 0, 0);
-    g.fillStyle = '#f8e7c9';
+    g.fillStyle = '#ff5a1f';
     for (const c of cars) {
       c.u = (c.u + c.v * dt + 1) % 1;
       const f = c.u * (c.r.length - 1), i = Math.floor(f), a = c.r[i], b = c.r[Math.min(i + 1, c.r.length - 1)], k = f - i;
