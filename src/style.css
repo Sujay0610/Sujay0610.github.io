@@ -177,11 +177,10 @@ h1 { font-size: clamp(3.4rem, min(9.4vw, 17.5svh), 10.5rem); line-height: .88; l
 
 /* more */
 .plist { margin-top: 50px; border-bottom: 1px solid var(--line); }
-.plist li { display: grid; grid-template-columns: 1.1fr 1.3fr auto; gap: 8px 40px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
-.plist h3 { font-size: clamp(2rem, 4vw, 3.8rem); transition: transform .5s var(--ease), color .2s; }
-@media (hover: hover) { .plist li:hover h3 { transform: translateX(16px); color: var(--hot); } }
+.plist li { display: grid; grid-template-columns: 1.1fr 1.3fr 13rem; gap: 8px 40px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+.plist h3 { font-size: clamp(2rem, 4vw, 3.8rem); }
 .plist p { max-width: 32em; }
-.plist .links { min-width: 130px; justify-content: flex-end; }
+.plist .tag { color: var(--hot); font-weight: 650; white-space: nowrap; text-align: right; }
 
 .back { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px 60px; align-items: start; }
 .past li { display: grid; grid-template-columns: 1fr 1.5fr 1.1fr; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -246,7 +245,7 @@ h1 { font-size: clamp(3.4rem, min(9.4vw, 17.5svh), 10.5rem); line-height: .88; l
   .pipe li span { margin: 0; max-width: none; }
   .venue { margin-left: 0; width: 100%; }
   .plist li { grid-template-columns: 1fr; padding: 22px 0; }
-  .plist .links { justify-content: flex-start; }
+  .plist .tag { text-align: left; }
   .past li { grid-template-columns: 1fr auto; }
   .past span { grid-row: 2; grid-column: 1 / -1; }
   .hi { grid-template-columns: 1fr; padding-top: 60px; gap: 30px; }
